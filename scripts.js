@@ -45,6 +45,16 @@ function checkInputs() {
   } else {
     setSuccessFor(passwordConfirmation);
   }
+
+  const formControl = form.querySelectorAll(".form-control");
+
+  const formIsValid = [...formControl].every((formControl) => {
+    return formControl.className === "form-control success";
+  });
+
+  if (formIsValid) {
+    console.log("O formulário está 100%");
+  }
 }
 
 function setErrorFor(input, message) {
